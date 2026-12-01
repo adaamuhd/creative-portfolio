@@ -1,14 +1,8 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adawiah Archieve | Creative Artwork Portfolio</title>
-  
-  <!-- Google Fonts: Inter & Playfair Display for editorial artistic elegance -->
+<!-- ... existing code ... -->
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans for editorial elegance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,17 +16,34 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
           },
           colors: {
             canvas: {
-              light: '#FAFAFA',
-              dark: '#0E0E11'
+              light: '#FCE8EE',
+              dark: '#221018'
             },
             surface: {
-              light: '#FFFFFF',
-              dark: '#18181D'
+              light: '#FFF5F8',
+              dark: '#2F1722'
+            },
+            ink: {
+              light: '#2B121B',
+              mutedLight: '#7D4E5E',
+              dark: '#FCEEF3',
+              mutedDark: '#C995A7'
+            },
+            roseBorder: {
+              light: '#EBBEC9',
+              dark: '#4F2839'
+            },
+            berry: {
+              DEFAULT: '#C23364',
+              hover: '#A32450',
+              soft: '#F9D6E2',
+              petal: '#F4729B',
+              petalHover: '#F892B3'
             }
           }
         }
@@ -41,7 +52,23 @@
   </script>
 
   <style>
-    /* Custom scrollbar & subtle animations */
+    /* Lush pink ambient canvas washes */
+    body {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(249, 213, 224, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(244, 184, 206, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(252, 239, 243, 0.9) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+    html.dark body {
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(194, 51, 100, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 22%, rgba(244, 114, 155, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(79, 40, 57, 0.35) 0%, transparent 55%);
+      background-attachment: fixed;
+    }
+
+    /* Rose-tinted scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -50,11 +77,39 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(156, 163, 175, 0.4);
+      background: rgba(194, 51, 100, 0.32);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(156, 163, 175, 0.7);
+      background: rgba(194, 51, 100, 0.58);
+    }
+
+    /* Soft rose elevation shadows */
+    .rose-shadow {
+      box-shadow: 0 10px 28px -8px rgba(163, 48, 86, 0.10), 0 2px 6px -1px rgba(163, 48, 86, 0.05);
+    }
+    .rose-shadow-hover:hover {
+      box-shadow: 0 18px 36px -10px rgba(163, 48, 86, 0.18), 0 4px 12px -2px rgba(194, 51, 100, 0.10);
+    }
+    html.dark .rose-shadow {
+      box-shadow: 0 12px 30px -8px rgba(10, 3, 6, 0.55);
+    }
+    html.dark .rose-shadow-hover:hover {
+      box-shadow: 0 18px 38px -8px rgba(244, 114, 155, 0.16);
+    }
+
+    /* Delicate editorial rose gradient for primary CTAs */
+    .btn-rose-gradient {
+      background: linear-gradient(135deg, #C23364 0%, #DF4B7E 100%);
+    }
+    .btn-rose-gradient:hover {
+      background: linear-gradient(135deg, #A32450 0%, #C23364 100%);
+    }
+    html.dark .btn-rose-gradient {
+      background: linear-gradient(135deg, #F4729B 0%, #E05280 100%);
+    }
+    html.dark .btn-rose-gradient:hover {
+      background: linear-gradient(135deg, #F892B3 0%, #F4729B 100%);
     }
 
     /* Masonry-style responsive column layout for varying artwork aspect ratios */
@@ -86,40 +141,40 @@
     }
   </style>
 </head>
-<body class="bg-canvas-light text-zinc-900 dark:bg-canvas-dark dark:text-zinc-100 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col">
+<body class="bg-canvas-light text-ink-light dark:bg-canvas-dark dark:text-ink-dark font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col">
 
   <!-- Toast Notification Container (Replaces alert) -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Navigation Header -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-canvas-light/85 dark:bg-canvas-dark/85 border-b border-zinc-200/70 dark:border-zinc-800/80 transition-colors">
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-canvas-light/85 dark:bg-canvas-dark/85 border-b border-roseBorder-light/80 dark:border-roseBorder-dark/80 transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
       <!-- Brand / Artist Name -->
       <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 flex items-center justify-center font-serif font-bold text-xl shadow-sm group-hover:rotate-6 transition-transform">
+        <div class="w-10 h-10 rounded-xl btn-rose-gradient text-white dark:text-canvas-dark flex items-center justify-center font-serif font-bold text-2xl shadow-sm group-hover:rotate-6 transition-transform">
           A
         </div>
         <div>
-          <span id="header-artist-name" class="font-serif font-bold text-lg sm:text-xl tracking-tight block leading-none">Adawiah Archieve</span>
-          <span class="text-xs text-zinc-500 dark:text-zinc-400 tracking-wider uppercase">Creative Vault</span>
+          <span id="header-artist-name" class="font-serif font-bold text-xl sm:text-2xl tracking-tight block leading-none text-ink-light dark:text-ink-dark">Adawiah Archieve</span>
+          <span class="text-[11px] text-berry dark:text-berry-petal font-semibold tracking-widest uppercase">Creative Vault</span>
         </div>
       </a>
 
       <!-- Actions -->
       <div class="flex items-center gap-2 sm:gap-3">
         <!-- Edit Profile Button -->
-        <button id="open-profile-modal-btn" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition flex items-center gap-2" title="Customize Studio Info">
+        <button id="open-profile-modal-btn" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl text-sm font-medium text-ink-mutedLight dark:text-ink-mutedDark hover:text-berry dark:hover:text-berry-petal hover:bg-berry-soft/60 dark:hover:bg-surface-dark transition flex items-center gap-2" title="Customize Studio Info">
           <i class="fa-regular fa-pen-to-square"></i>
           <span class="hidden md:inline">Studio Info</span>
         </button>
 
         <!-- Theme Toggle -->
-        <button id="theme-toggle" class="p-2.5 rounded-xl text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition" aria-label="Toggle Dark Mode">
+        <button id="theme-toggle" class="p-2.5 rounded-xl text-ink-mutedLight dark:text-ink-mutedDark hover:text-berry dark:hover:text-berry-petal hover:bg-berry-soft/60 dark:hover:bg-surface-dark transition" aria-label="Toggle Dark Mode">
           <i id="theme-icon" class="fa-solid fa-moon text-base"></i>
         </button>
 
         <!-- Add Artwork Primary CTA -->
-        <button id="open-add-modal-btn" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-sm font-semibold shadow-sm transition flex items-center gap-2 active:scale-95">
+        <button id="open-add-modal-btn" class="px-4 py-2.5 rounded-xl btn-rose-gradient text-white dark:text-canvas-dark text-sm font-semibold rose-shadow transition flex items-center gap-2 active:scale-95">
           <i class="fa-solid fa-plus"></i>
           <span>Add Artwork</span>
         </button>
@@ -131,35 +186,35 @@
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     
     <!-- Hero / Studio Bio Section -->
-    <section class="mb-10 sm:mb-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-200 dark:border-zinc-800">
+    <section class="mb-10 sm:mb-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-roseBorder-light dark:border-roseBorder-dark">
       <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 mb-4">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-berry-soft/90 dark:bg-berry/20 text-berry dark:text-berry-petal border border-roseBorder-light dark:border-roseBorder-dark mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-berry dark:bg-berry-petal animate-pulse"></span>
           Curated Personal Collection
         </div>
-        <h1 id="hero-title" class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white mb-4 leading-tight">
+        <h1 id="hero-title" class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-ink-light dark:text-ink-dark mb-4 leading-[1.08]">
           Visual Stories, Illustrations &amp; Creative Experiments.
         </h1>
-        <p id="hero-bio" class="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
+        <p id="hero-bio" class="text-ink-mutedLight dark:text-ink-mutedDark text-base sm:text-lg leading-relaxed">
           Welcome to my digital archive, a curated space documenting my visual art, journalism articles, digital illustrations, poster designs, and mixed-media explorations.
         </p>
       </div>
 
       <!-- Quick Stats -->
-      <div class="flex items-center gap-6 sm:gap-8 bg-surface-light dark:bg-surface-dark p-4 sm:p-5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 shadow-sm shrink-0">
+      <div class="flex items-center gap-6 sm:gap-8 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-sm p-4 sm:p-5 rounded-2xl border border-roseBorder-light dark:border-roseBorder-dark rose-shadow shrink-0">
         <div>
-          <p class="text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-medium">Total Works</p>
-          <p id="stat-total" class="text-2xl sm:text-3xl font-bold font-serif mt-0.5">7</p>
+          <p class="text-xs uppercase tracking-wider text-ink-mutedLight dark:text-ink-mutedDark font-semibold">Total Works</p>
+          <p id="stat-total" class="text-2xl sm:text-3xl font-bold font-serif mt-0.5 text-ink-light dark:text-ink-dark">7</p>
         </div>
-        <div class="w-px h-10 bg-zinc-200 dark:bg-zinc-800"></div>
+        <div class="w-px h-10 bg-roseBorder-light dark:bg-roseBorder-dark"></div>
         <div>
-          <p class="text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-medium">Categories</p>
-          <p id="stat-categories" class="text-2xl sm:text-3xl font-bold font-serif mt-0.5">5</p>
+          <p class="text-xs uppercase tracking-wider text-ink-mutedLight dark:text-ink-mutedDark font-semibold">Categories</p>
+          <p id="stat-categories" class="text-2xl sm:text-3xl font-bold font-serif mt-0.5 text-ink-light dark:text-ink-dark">5</p>
         </div>
-        <div class="w-px h-10 bg-zinc-200 dark:bg-zinc-800"></div>
+        <div class="w-px h-10 bg-roseBorder-light dark:bg-roseBorder-dark"></div>
         <div>
-          <p class="text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-medium">Favorites</p>
-          <p id="stat-favorites" class="text-2xl sm:text-3xl font-bold font-serif mt-0.5 text-rose-500">2</p>
+          <p class="text-xs uppercase tracking-wider text-ink-mutedLight dark:text-ink-mutedDark font-semibold">Favorites</p>
+          <p id="stat-favorites" class="text-2xl sm:text-3xl font-bold font-serif mt-0.5 text-berry dark:text-berry-petal">2</p>
         </div>
       </div>
     </section>
@@ -168,25 +223,25 @@
     <section class="mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
       <!-- Category Pills -->
       <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
-        <button data-category="All" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 transition whitespace-nowrap">
+        <button data-category="All" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold btn-rose-gradient text-white dark:text-canvas-dark shadow-sm transition whitespace-nowrap">
           All Works
         </button>
-        <button data-category="Video" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-surface-light dark:bg-surface-dark text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition whitespace-nowrap">
+        <button data-category="Video" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-surface-light dark:bg-surface-dark text-ink-mutedLight dark:text-ink-mutedDark border border-roseBorder-light dark:border-roseBorder-dark hover:border-berry dark:hover:border-berry-petal hover:text-berry dark:hover:text-berry-petal transition whitespace-nowrap">
           Video
         </button>
-        <button data-category="Graphic Design" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-surface-light dark:bg-surface-dark text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition whitespace-nowrap">
+        <button data-category="Graphic Design" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-surface-light dark:bg-surface-dark text-ink-mutedLight dark:text-ink-mutedDark border border-roseBorder-light dark:border-roseBorder-dark hover:border-berry dark:hover:border-berry-petal hover:text-berry dark:hover:text-berry-petal transition whitespace-nowrap">
           Graphic Design
         </button>
-        <button data-category="Illustration" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-surface-light dark:bg-surface-dark text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition whitespace-nowrap">
+        <button data-category="Illustration" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-surface-light dark:bg-surface-dark text-ink-mutedLight dark:text-ink-mutedDark border border-roseBorder-light dark:border-roseBorder-dark hover:border-berry dark:hover:border-berry-petal hover:text-berry dark:hover:text-berry-petal transition whitespace-nowrap">
           Illustration
         </button>
-        <button data-category="Photography" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-surface-light dark:bg-surface-dark text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition whitespace-nowrap">
+        <button data-category="Photography" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-surface-light dark:bg-surface-dark text-ink-mutedLight dark:text-ink-mutedDark border border-roseBorder-light dark:border-roseBorder-dark hover:border-berry dark:hover:border-berry-petal hover:text-berry dark:hover:text-berry-petal transition whitespace-nowrap">
           Photography
         </button>
-        <button data-category="Articles" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-surface-light dark:bg-surface-dark text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition whitespace-nowrap">
+        <button data-category="Articles" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-surface-light dark:bg-surface-dark text-ink-mutedLight dark:text-ink-mutedDark border border-roseBorder-light dark:border-roseBorder-dark hover:border-berry dark:hover:border-berry-petal hover:text-berry dark:hover:text-berry-petal transition whitespace-nowrap">
           Articles
         </button>
-        <button data-category="Favorites" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-surface-light dark:bg-surface-dark text-rose-600 dark:text-rose-400 border border-zinc-200 dark:border-zinc-800 hover:border-rose-400 transition whitespace-nowrap flex items-center gap-1.5">
+        <button data-category="Favorites" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-surface-light dark:bg-surface-dark text-berry dark:text-berry-petal border border-roseBorder-light dark:border-roseBorder-dark hover:border-berry dark:hover:border-berry-petal transition whitespace-nowrap flex items-center gap-1.5">
           <i class="fa-solid fa-heart text-xs"></i> Favorites
         </button>
       </div>
@@ -194,16 +249,16 @@
       <!-- Search & Sort -->
       <div class="flex items-center gap-3">
         <div class="relative flex-grow md:w-64">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-sm"></i>
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-mutedLight dark:text-ink-mutedDark text-sm"></i>
           <input 
             type="text" 
             id="search-input" 
             placeholder="Search title, medium, tags..." 
-            class="w-full pl-10 pr-4 py-2 rounded-xl text-sm bg-surface-light dark:bg-surface-dark border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition"
+            class="w-full pl-10 pr-4 py-2 rounded-xl text-sm bg-surface-light dark:bg-surface-dark border border-roseBorder-light dark:border-roseBorder-dark placeholder:text-ink-mutedLight/70 dark:placeholder:text-ink-mutedDark/70 focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal transition"
           />
         </div>
 
-        <select id="sort-select" class="px-3 py-2 rounded-xl text-sm bg-surface-light dark:bg-surface-dark border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition cursor-pointer">
+        <select id="sort-select" class="px-3 py-2 rounded-xl text-sm bg-surface-light dark:bg-surface-dark text-ink-light dark:text-ink-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal transition cursor-pointer">
           <option value="newest">Newest First</option>
           <option value="oldest">Oldest First</option>
           <option value="az">Title (A–Z)</option>
@@ -218,14 +273,14 @@
 
     <!-- Empty State -->
     <div id="empty-state" class="hidden py-20 text-center max-w-md mx-auto">
-      <div class="w-16 h-16 rounded-2xl bg-zinc-200/70 dark:bg-zinc-800 flex items-center justify-center mx-auto mb-4 text-zinc-500 text-2xl">
+      <div class="w-16 h-16 rounded-2xl bg-berry-soft dark:bg-surface-dark border border-roseBorder-light dark:border-roseBorder-dark flex items-center justify-center mx-auto mb-4 text-berry dark:text-berry-petal text-2xl">
         <i class="fa-regular fa-images"></i>
       </div>
-      <h3 class="font-serif text-xl font-bold mb-2">No artworks found</h3>
-      <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-6">
+      <h3 class="font-serif text-2xl font-bold mb-2">No artworks found</h3>
+      <p class="text-sm text-ink-mutedLight dark:text-ink-mutedDark mb-6">
         Try adjusting your search or filter criteria, or upload a new piece to your collection.
       </p>
-      <button id="reset-filters-btn" class="px-4 py-2 rounded-xl text-sm font-medium bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:opacity-90 transition">
+      <button id="reset-filters-btn" class="px-5 py-2.5 rounded-xl text-sm font-semibold btn-rose-gradient text-white dark:text-canvas-dark hover:opacity-95 transition">
         Reset Filters
       </button>
     </div>
@@ -233,11 +288,11 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-zinc-200 dark:border-zinc-800 py-8 mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500 dark:text-zinc-400">
-      <p>&copy; <span id="current-year"></span> <span id="footer-artist-name">Adawiah Archieve</span>. All artworks reserved.</p>
+  <footer class="border-t border-roseBorder-light dark:border-roseBorder-dark py-8 mt-12 bg-surface-light/40 dark:bg-surface-dark/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink-mutedLight dark:text-ink-mutedDark">
+      <p>&copy; <span id="current-year"></span> <span id="footer-artist-name" class="font-medium text-ink-light dark:text-ink-dark">Adawiah Archieve</span>. All artworks reserved.</p>
       <div class="flex items-center gap-4">
-        <button id="export-json-btn" class="hover:text-zinc-900 dark:hover:text-white transition flex items-center gap-1.5" title="Download backup of your gallery data">
+        <button id="export-json-btn" class="hover:text-berry dark:hover:text-berry-petal transition flex items-center gap-1.5 font-medium" title="Download backup of your gallery data">
           <i class="fa-solid fa-download text-xs"></i> Export Catalog (JSON)
         </button>
       </div>
@@ -247,11 +302,11 @@
   <!-- ===================================================================== -->
   <!-- MODAL 1: ADD / EDIT ARTWORK MODAL                                     -->
   <!-- ===================================================================== -->
-  <div id="artwork-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-    <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 animate-fade-in">
+  <div id="artwork-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2B121B]/60 backdrop-blur-sm">
+    <div class="bg-surface-light dark:bg-surface-dark border border-roseBorder-light dark:border-roseBorder-dark rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 animate-fade-in">
       <div class="flex items-center justify-between mb-6">
-        <h2 id="modal-form-title" class="font-serif text-2xl font-bold">Add New Artwork</h2>
-        <button id="close-artwork-modal" class="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
+        <h2 id="modal-form-title" class="font-serif text-3xl font-bold">Add New Artwork</h2>
+        <button id="close-artwork-modal" class="w-9 h-9 rounded-xl flex items-center justify-center text-ink-mutedLight dark:text-ink-mutedDark hover:bg-berry-soft/60 dark:hover:bg-canvas-dark transition">
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
       </div>
@@ -261,33 +316,33 @@
 
         <!-- Image Source Selector (Upload File or Paste URL) -->
         <div>
-          <label class="block text-sm font-medium mb-1.5">Artwork Image <span class="text-rose-500">*</span></label>
+          <label class="block text-sm font-medium mb-1.5">Artwork Image <span class="text-berry dark:text-berry-petal">*</span></label>
           <div class="grid grid-cols-2 gap-2 mb-2">
-            <button type="button" id="tab-upload-file" class="py-2 px-3 rounded-xl text-xs font-semibold bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 transition">
+            <button type="button" id="tab-upload-file" class="py-2 px-3 rounded-xl text-xs font-semibold btn-rose-gradient text-white dark:text-canvas-dark transition">
               <i class="fa-solid fa-upload mr-1"></i> Upload from Device
             </button>
-            <button type="button" id="tab-image-url" class="py-2 px-3 rounded-xl text-xs font-semibold bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 transition">
+            <button type="button" id="tab-image-url" class="py-2 px-3 rounded-xl text-xs font-semibold bg-berry-soft/60 text-ink-light dark:bg-canvas-dark dark:text-ink-mutedDark transition">
               <i class="fa-solid fa-link mr-1"></i> Paste Image URL
             </button>
           </div>
 
           <!-- File Dropzone -->
-          <div id="upload-file-box" class="border-2 border-dashed border-zinc-300 dark:border-zinc-700 rounded-xl p-5 text-center hover:border-zinc-500 transition cursor-pointer relative">
+          <div id="upload-file-box" class="border-2 border-dashed border-roseBorder-light dark:border-roseBorder-dark bg-canvas-light/60 dark:bg-canvas-dark/50 rounded-xl p-5 text-center hover:border-berry dark:hover:border-berry-petal transition cursor-pointer relative">
             <input type="file" id="art-file-input" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
-            <i class="fa-regular fa-image text-2xl text-zinc-400 mb-2"></i>
+            <i class="fa-regular fa-image text-2xl text-berry dark:text-berry-petal mb-2"></i>
             <p class="text-sm font-medium">Click or drag &amp; drop an image file here</p>
-            <p class="text-xs text-zinc-500 mt-1">PNG, JPG, WEBP, GIF supported</p>
+            <p class="text-xs text-ink-mutedLight dark:text-ink-mutedDark mt-1">PNG, JPG, WEBP, GIF supported</p>
           </div>
 
           <!-- URL Input Box -->
           <div id="image-url-box" class="hidden">
-            <input type="url" id="art-url-input" placeholder="https://example.com/my-artwork.jpg" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white" />
+            <input type="url" id="art-url-input" placeholder="https://example.com/my-artwork.jpg" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal" />
           </div>
 
           <!-- Live Image Preview -->
-          <div id="image-preview-wrapper" class="hidden mt-3 relative rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900">
+          <div id="image-preview-wrapper" class="hidden mt-3 relative rounded-xl overflow-hidden border border-roseBorder-light dark:border-roseBorder-dark bg-canvas-light dark:bg-canvas-dark">
             <img id="image-preview" src="" alt="Preview" class="max-h-52 w-full object-contain mx-auto" />
-            <button type="button" id="clear-image-btn" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-black/70 text-white text-xs hover:bg-black transition">
+            <button type="button" id="clear-image-btn" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-ink-light/80 text-white text-xs hover:bg-ink-light transition">
               Remove
             </button>
           </div>
@@ -296,12 +351,12 @@
         <!-- Title & Year -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="sm:col-span-2">
-            <label for="art-title" class="block text-sm font-medium mb-1">Artwork Title <span class="text-rose-500">*</span></label>
-            <input type="text" id="art-title" required placeholder="e.g., Neon Solitude" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white" />
+            <label for="art-title" class="block text-sm font-medium mb-1">Artwork Title <span class="text-berry dark:text-berry-petal">*</span></label>
+            <input type="text" id="art-title" required placeholder="e.g., Neon Solitude" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal" />
           </div>
           <div>
             <label for="art-year" class="block text-sm font-medium mb-1">Year</label>
-            <input type="number" id="art-year" value="2026" min="1990" max="2099" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white" />
+            <input type="number" id="art-year" value="2026" min="1990" max="2099" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal" />
           </div>
         </div>
 
@@ -309,7 +364,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="art-category" class="block text-sm font-medium mb-1">Category</label>
-            <select id="art-category" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white">
+            <select id="art-category" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal">
               <option value="Video">Video</option>
               <option value="Graphic Design">Graphic Design</option>
               <option value="Illustration">Illustration</option>
@@ -319,28 +374,28 @@
           </div>
           <div>
             <label for="art-medium" class="block text-sm font-medium mb-1">Medium / Publication</label>
-            <input type="text" id="art-medium" placeholder="e.g., Premiere Pro, Broadcast Report, Campus Press" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white" />
+            <input type="text" id="art-medium" placeholder="e.g., Premiere Pro, Broadcast Report, Campus Press" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal" />
           </div>
         </div>
 
         <!-- Description / Artist Notes or Article Excerpt -->
         <div>
           <label for="art-description" class="block text-sm font-medium mb-1">Concept, Artist Notes &amp; Article Content</label>
-          <textarea id="art-description" rows="4" placeholder="Share the story, inspiration, or paste your article text / excerpt here..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white"></textarea>
+          <textarea id="art-description" rows="4" placeholder="Share the story, inspiration, or paste your article text / excerpt here..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal"></textarea>
         </div>
 
         <!-- Tags -->
         <div>
-          <label for="art-tags" class="block text-sm font-medium mb-1">Tags <span class="text-xs text-zinc-400 font-normal">(comma separated)</span></label>
-          <input type="text" id="art-tags" placeholder="e.g., cyberpunk, typography, portrait, minimal" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white" />
+          <label for="art-tags" class="block text-sm font-medium mb-1">Tags <span class="text-xs text-ink-mutedLight dark:text-ink-mutedDark font-normal">(comma separated)</span></label>
+          <input type="text" id="art-tags" placeholder="e.g., editorial, typography, portrait, minimal" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal" />
         </div>
 
         <!-- Submit Buttons -->
-        <div class="pt-4 flex items-center justify-end gap-3 border-t border-zinc-200 dark:border-zinc-800">
-          <button type="button" id="cancel-artwork-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
+        <div class="pt-4 flex items-center justify-end gap-3 border-t border-roseBorder-light dark:border-roseBorder-dark">
+          <button type="button" id="cancel-artwork-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-ink-mutedLight dark:text-ink-mutedDark hover:bg-berry-soft/60 dark:hover:bg-canvas-dark transition">
             Cancel
           </button>
-          <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 hover:opacity-90 transition shadow-sm">
+          <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold btn-rose-gradient text-white dark:text-canvas-dark transition shadow-sm">
             Save Artwork
           </button>
         </div>
@@ -351,34 +406,34 @@
   <!-- ===================================================================== -->
   <!-- MODAL 2: ARTWORK LIGHTBOX / DETAIL VIEWER                             -->
   <!-- ===================================================================== -->
-  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md">
-    <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-hidden shadow-2xl flex flex-col lg:flex-row">
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-[#221018]/80 backdrop-blur-md">
+    <div class="bg-surface-light dark:bg-surface-dark border border-roseBorder-light dark:border-roseBorder-dark rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-hidden shadow-2xl flex flex-col lg:flex-row">
       
       <!-- Left: Artwork Image Showcase -->
-      <div class="lg:w-3/5 bg-zinc-100 dark:bg-zinc-950 flex items-center justify-center p-4 sm:p-8 relative min-h-[300px] max-h-[55vh] lg:max-h-[92vh]">
-        <img id="lb-image" src="" alt="Artwork Detail" class="max-h-full max-w-full object-contain rounded-lg shadow-md" />
+      <div class="lg:w-3/5 bg-canvas-light dark:bg-canvas-dark flex items-center justify-center p-4 sm:p-8 relative min-h-[300px] max-h-[55vh] lg:max-h-[92vh]">
+        <img id="lb-image" src="" alt="Artwork Detail" class="max-h-full max-w-full object-contain rounded-xl rose-shadow" />
       </div>
 
       <!-- Right: Artwork Metadata & Controls -->
       <div class="lg:w-2/5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto max-h-[37vh] lg:max-h-[92vh]">
         <div>
           <div class="flex items-start justify-between gap-4 mb-3">
-            <span id="lb-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
-              Digital Art
+            <span id="lb-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-berry-soft dark:bg-berry/25 text-berry dark:text-berry-petal border border-roseBorder-light dark:border-roseBorder-dark">
+              Video
             </span>
-            <button id="close-lightbox-btn" class="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition shrink-0">
+            <button id="close-lightbox-btn" class="w-9 h-9 rounded-xl flex items-center justify-center text-ink-mutedLight dark:text-ink-mutedDark hover:bg-berry-soft/60 dark:hover:bg-canvas-dark transition shrink-0">
               <i class="fa-solid fa-xmark text-lg"></i>
             </button>
           </div>
 
-          <h2 id="lb-title" class="font-serif text-2xl sm:text-3xl font-bold mb-1">Artwork Title</h2>
-          <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-5">
-            <span id="lb-year">2026</span> &bull; <span id="lb-medium">Digital Illustration</span>
+          <h2 id="lb-title" class="font-serif text-3xl sm:text-4xl font-bold mb-1 leading-tight">Artwork Title</h2>
+          <p class="text-sm text-ink-mutedLight dark:text-ink-mutedDark mb-5">
+            <span id="lb-year">2026</span> &bull; <span id="lb-medium">Broadcast Production</span>
           </p>
 
           <div class="prose prose-sm dark:prose-invert mb-6">
-            <h4 class="text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-1.5">Story &amp; Details</h4>
-            <p id="lb-description" class="text-zinc-600 dark:text-zinc-300 leading-relaxed text-sm whitespace-pre-line">
+            <h4 class="text-xs uppercase tracking-wider text-berry dark:text-berry-petal font-semibold mb-1.5">Story &amp; Details</h4>
+            <p id="lb-description" class="text-ink-light/90 dark:text-ink-dark/90 leading-relaxed text-sm whitespace-pre-line">
               Description goes here.
             </p>
           </div>
@@ -389,18 +444,18 @@
         </div>
 
         <!-- Bottom Action Bar inside Lightbox -->
-        <div class="pt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
+        <div class="pt-4 border-t border-roseBorder-light dark:border-roseBorder-dark flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <button id="lb-fav-btn" class="px-3.5 py-2 rounded-xl text-sm font-medium border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition flex items-center gap-2">
+            <button id="lb-fav-btn" class="px-3.5 py-2 rounded-xl text-sm font-medium border border-roseBorder-light dark:border-roseBorder-dark hover:bg-berry-soft/60 dark:hover:bg-canvas-dark transition flex items-center gap-2">
               <i class="fa-regular fa-heart"></i> <span>Favorite</span>
             </button>
-            <button id="lb-edit-btn" class="px-3.5 py-2 rounded-xl text-sm font-medium border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition flex items-center gap-2">
+            <button id="lb-edit-btn" class="px-3.5 py-2 rounded-xl text-sm font-medium border border-roseBorder-light dark:border-roseBorder-dark hover:bg-berry-soft/60 dark:hover:bg-canvas-dark transition flex items-center gap-2">
               <i class="fa-regular fa-pen-to-square"></i> <span>Edit</span>
             </button>
           </div>
 
           <!-- Delete with inline confirmation -->
-          <button id="lb-delete-btn" class="px-3.5 py-2 rounded-xl text-sm font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition flex items-center gap-1.5">
+          <button id="lb-delete-btn" class="px-3.5 py-2 rounded-xl text-sm font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-100/70 dark:hover:bg-rose-950/50 transition flex items-center gap-1.5">
             <i class="fa-regular fa-trash-can"></i> <span id="lb-delete-label">Delete</span>
           </button>
         </div>
@@ -411,11 +466,11 @@
   <!-- ===================================================================== -->
   <!-- MODAL 3: CUSTOMIZE STUDIO / ARTIST PROFILE MODAL                      -->
   <!-- ===================================================================== -->
-  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-    <div class="bg-surface-light dark:bg-surface-dark border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full shadow-2xl p-6 sm:p-8">
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2B121B]/60 backdrop-blur-sm">
+    <div class="bg-surface-light dark:bg-surface-dark border border-roseBorder-light dark:border-roseBorder-dark rounded-2xl max-w-md w-full shadow-2xl p-6 sm:p-8">
       <div class="flex items-center justify-between mb-5">
-        <h2 class="font-serif text-xl font-bold">Customize Studio Info</h2>
-        <button id="close-profile-modal" class="w-8 h-8 rounded-xl flex items-center justify-center text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
+        <h2 class="font-serif text-2xl font-bold">Customize Studio Info</h2>
+        <button id="close-profile-modal" class="w-8 h-8 rounded-xl flex items-center justify-center text-ink-mutedLight dark:text-ink-mutedDark hover:bg-berry-soft/60 dark:hover:bg-canvas-dark transition">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -423,20 +478,20 @@
       <form id="profile-form" class="space-y-4">
         <div>
           <label for="input-studio-name" class="block text-sm font-medium mb-1">Studio / Artist Name</label>
-          <input type="text" id="input-studio-name" required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white" />
+          <input type="text" id="input-studio-name" required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal" />
         </div>
         <div>
           <label for="input-hero-headline" class="block text-sm font-medium mb-1">Portfolio Headline</label>
-          <input type="text" id="input-hero-headline" required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white" />
+          <input type="text" id="input-hero-headline" required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal" />
         </div>
         <div>
           <label for="input-hero-bio" class="block text-sm font-medium mb-1">Artist Statement / Bio</label>
-          <textarea id="input-hero-bio" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white"></textarea>
+          <textarea id="input-hero-bio" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal"></textarea>
         </div>
 
         <div class="pt-3 flex justify-end gap-2">
-          <button type="button" id="cancel-profile-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 hover:opacity-90 transition">Update Profile</button>
+          <button type="button" id="cancel-profile-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-ink-mutedLight dark:text-ink-mutedDark hover:bg-berry-soft/60 dark:hover:bg-canvas-dark transition">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold btn-rose-gradient text-white dark:text-canvas-dark transition">Update Profile</button>
         </div>
       </form>
     </div>
@@ -614,8 +669,8 @@
       function showToast(message, type = 'success') {
         const toastContainer = document.getElementById('toast-container');
         const toast = document.createElement('div');
-        const iconClass = type === 'error' ? 'fa-circle-exclamation text-rose-500' : 'fa-circle-check text-emerald-500';
-        toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-medium shadow-lg transition-all duration-300 translate-y-2 opacity-0';
+        const iconClass = type === 'error' ? 'fa-circle-exclamation text-rose-400' : 'fa-circle-check text-berry-petal';
+        toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-ink-light dark:bg-surface-light text-white dark:text-ink-light border border-berry/30 text-sm font-medium rose-shadow transition-all duration-300 translate-y-2 opacity-0';
         toast.innerHTML = `<i class="fa-solid ${iconClass}"></i><span>${message}</span>`;
         toastContainer.appendChild(toast);
 
@@ -676,41 +731,41 @@
 
         filtered.forEach(art => {
           const card = document.createElement('article');
-          card.className = 'masonry-item artwork-card group relative rounded-2xl overflow-hidden bg-surface-light dark:bg-surface-dark border border-zinc-200/80 dark:border-zinc-800 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer';
+          card.className = 'masonry-item artwork-card group relative rounded-2xl overflow-hidden bg-surface-light dark:bg-surface-dark border border-roseBorder-light dark:border-roseBorder-dark rose-shadow rose-shadow-hover transition-all duration-300 cursor-pointer';
           card.dataset.id = art.id;
 
-          const favIconClass = art.favorite ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart text-white';
+          const favIconClass = art.favorite ? 'fa-solid fa-heart text-berry-petal' : 'fa-regular fa-heart text-white';
 
           card.innerHTML = `
-            <div class="relative overflow-hidden bg-zinc-100 dark:bg-zinc-900">
+            <div class="relative overflow-hidden bg-berry-soft/40 dark:bg-canvas-dark">
               <img 
                 src="${art.imageUrl}" 
                 alt="${art.title}" 
                 loading="lazy"
-                onerror="this.src='https://placehold.co/800x600/27272a/a1a1aa?text=Artwork+Preview'"
+                onerror="this.src='https://placehold.co/800x600/f9d6e2/9e3b5a?text=Artwork+Preview'"
                 class="w-full h-auto object-cover block"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-4">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#2B121B]/85 via-[#2B121B]/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-4">
                 <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-black/50 backdrop-blur-md text-white">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-berry/85 backdrop-blur-md text-white">
                     ${art.category}
                   </span>
-                  <button type="button" class="card-fav-btn w-9 h-9 rounded-xl bg-black/50 backdrop-blur-md hover:bg-black/75 flex items-center justify-center transition" data-id="${art.id}" aria-label="Toggle Favorite">
+                  <button type="button" class="card-fav-btn w-9 h-9 rounded-xl bg-[#2B121B]/60 backdrop-blur-md hover:bg-berry/80 flex items-center justify-center transition" data-id="${art.id}" aria-label="Toggle Favorite">
                     <i class="${favIconClass}"></i>
                   </button>
                 </div>
                 <div>
-                  <p class="text-xs text-zinc-300 mb-0.5">${art.year} &bull; ${art.medium}</p>
-                  <h3 class="font-serif text-lg font-bold text-white leading-snug">${art.title}</h3>
+                  <p class="text-xs text-berry-soft mb-0.5">${art.year} &bull; ${art.medium}</p>
+                  <h3 class="font-serif text-xl font-bold text-white leading-snug">${art.title}</h3>
                 </div>
               </div>
             </div>
             <div class="p-4 flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <h3 class="font-serif font-bold text-base truncate">${art.title}</h3>
-                <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">${art.category} &bull; ${art.year}</p>
+                <h3 class="font-serif font-bold text-lg truncate text-ink-light dark:text-ink-dark group-hover:text-berry dark:group-hover:text-berry-petal transition-colors">${art.title}</h3>
+                <p class="text-xs text-ink-mutedLight dark:text-ink-mutedDark truncate">${art.category} &bull; ${art.year}</p>
               </div>
-              ${art.favorite ? '<i class="fa-solid fa-heart text-rose-500 text-xs shrink-0"></i>' : ''}
+              ${art.favorite ? '<i class="fa-solid fa-heart text-berry dark:text-berry-petal text-xs shrink-0"></i>' : ''}
             </div>
           `;
 
@@ -783,13 +838,13 @@
 
       function switchImageTab(mode) {
         if (mode === 'file') {
-          tabUploadFile.className = 'py-2 px-3 rounded-xl text-xs font-semibold bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 transition';
-          tabImageUrl.className = 'py-2 px-3 rounded-xl text-xs font-semibold bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 transition';
+          tabUploadFile.className = 'py-2 px-3 rounded-xl text-xs font-semibold btn-rose-gradient text-white dark:text-canvas-dark transition';
+          tabImageUrl.className = 'py-2 px-3 rounded-xl text-xs font-semibold bg-berry-soft/60 text-ink-light dark:bg-canvas-dark dark:text-ink-mutedDark transition';
           uploadFileBox.classList.remove('hidden');
           imageUrlBox.classList.add('hidden');
         } else {
-          tabImageUrl.className = 'py-2 px-3 rounded-xl text-xs font-semibold bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 transition';
-          tabUploadFile.className = 'py-2 px-3 rounded-xl text-xs font-semibold bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 transition';
+          tabImageUrl.className = 'py-2 px-3 rounded-xl text-xs font-semibold btn-rose-gradient text-white dark:text-canvas-dark transition';
+          tabUploadFile.className = 'py-2 px-3 rounded-xl text-xs font-semibold bg-berry-soft/60 text-ink-light dark:bg-canvas-dark dark:text-ink-mutedDark transition';
           imageUrlBox.classList.remove('hidden');
           uploadFileBox.classList.add('hidden');
         }
@@ -894,7 +949,7 @@
       // -------------------------------------------------------------------
       function updateLightboxFavButton(isFav) {
         if (isFav) {
-          lbFavBtn.innerHTML = '<i class="fa-solid fa-heart text-rose-500"></i> <span>Favorited</span>';
+          lbFavBtn.innerHTML = '<i class="fa-solid fa-heart text-berry dark:text-berry-petal"></i> <span>Favorited</span>';
         } else {
           lbFavBtn.innerHTML = '<i class="fa-regular fa-heart"></i> <span>Favorite</span>';
         }
@@ -916,7 +971,7 @@
         lbTagsContainer.innerHTML = '';
         art.tags.forEach(tag => {
           const span = document.createElement('span');
-          span.className = 'px-2.5 py-1 rounded-lg text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300';
+          span.className = 'px-2.5 py-1 rounded-lg text-xs font-medium bg-berry-soft/75 dark:bg-canvas-dark text-berry dark:text-berry-petal border border-roseBorder-light/60 dark:border-roseBorder-dark';
           span.textContent = `#${tag}`;
           lbTagsContainer.appendChild(span);
         });
@@ -1013,11 +1068,14 @@
       filterButtons.forEach(btn => {
         btn.addEventListener('click', () => {
           filterButtons.forEach(b => {
-            b.classList.remove('active', 'bg-zinc-900', 'text-white', 'dark:bg-white', 'dark:text-zinc-900');
-            b.classList.add('bg-surface-light', 'dark:bg-surface-dark');
+            b.classList.remove('active', 'btn-rose-gradient', 'text-white', 'dark:text-canvas-dark', 'font-semibold', 'shadow-sm');
+            b.classList.add('bg-surface-light', 'dark:bg-surface-dark', 'border', 'border-roseBorder-light', 'dark:border-roseBorder-dark', 'font-medium');
+            if (b.dataset.category !== 'Favorites') {
+              b.classList.add('text-ink-mutedLight', 'dark:text-ink-mutedDark');
+            }
           });
-          btn.classList.add('active', 'bg-zinc-900', 'text-white', 'dark:bg-white', 'dark:text-zinc-900');
-          btn.classList.remove('bg-surface-light', 'dark:bg-surface-dark');
+          btn.classList.add('active', 'btn-rose-gradient', 'text-white', 'dark:text-canvas-dark', 'font-semibold', 'shadow-sm');
+          btn.classList.remove('bg-surface-light', 'dark:bg-surface-dark', 'border', 'border-roseBorder-light', 'dark:border-roseBorder-dark', 'text-ink-mutedLight', 'dark:text-ink-mutedDark', 'font-medium');
           activeCategory = btn.dataset.category;
           renderGallery();
         });
