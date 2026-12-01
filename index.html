@@ -176,7 +176,7 @@
         <!-- Add Artwork Primary CTA -->
         <button id="open-add-modal-btn" class="px-4 py-2.5 rounded-xl btn-rose-gradient text-white dark:text-canvas-dark text-sm font-semibold rose-shadow transition flex items-center gap-2 active:scale-95">
           <i class="fa-solid fa-plus"></i>
-          <span>Add Artwork</span>
+          <span>Add Work</span>
         </button>
       </div>
     </div>
@@ -300,12 +300,12 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: ADD / EDIT ARTWORK MODAL                                     -->
+  <!-- MODAL 1: ADD / EDIT WORK MODAL (WITH VIDEO & IMAGE SUPPORT)           -->
   <!-- ===================================================================== -->
   <div id="artwork-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2B121B]/60 backdrop-blur-sm">
     <div class="bg-surface-light dark:bg-surface-dark border border-roseBorder-light dark:border-roseBorder-dark rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 animate-fade-in">
       <div class="flex items-center justify-between mb-6">
-        <h2 id="modal-form-title" class="font-serif text-3xl font-bold">Add New Artwork</h2>
+        <h2 id="modal-form-title" class="font-serif text-3xl font-bold">Add New Work</h2>
         <button id="close-artwork-modal" class="w-9 h-9 rounded-xl flex items-center justify-center text-ink-mutedLight dark:text-ink-mutedDark hover:bg-berry-soft/60 dark:hover:bg-canvas-dark transition">
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
@@ -314,45 +314,11 @@
       <form id="artwork-form" class="space-y-4">
         <input type="hidden" id="art-id" />
 
-        <!-- Image Source Selector (Upload File or Paste URL) -->
-        <div>
-          <label class="block text-sm font-medium mb-1.5">Artwork Image <span class="text-berry dark:text-berry-petal">*</span></label>
-          <div class="grid grid-cols-2 gap-2 mb-2">
-            <button type="button" id="tab-upload-file" class="py-2 px-3 rounded-xl text-xs font-semibold btn-rose-gradient text-white dark:text-canvas-dark transition">
-              <i class="fa-solid fa-upload mr-1"></i> Upload from Device
-            </button>
-            <button type="button" id="tab-image-url" class="py-2 px-3 rounded-xl text-xs font-semibold bg-berry-soft/60 text-ink-light dark:bg-canvas-dark dark:text-ink-mutedDark transition">
-              <i class="fa-solid fa-link mr-1"></i> Paste Image URL
-            </button>
-          </div>
-
-          <!-- File Dropzone -->
-          <div id="upload-file-box" class="border-2 border-dashed border-roseBorder-light dark:border-roseBorder-dark bg-canvas-light/60 dark:bg-canvas-dark/50 rounded-xl p-5 text-center hover:border-berry dark:hover:border-berry-petal transition cursor-pointer relative">
-            <input type="file" id="art-file-input" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
-            <i class="fa-regular fa-image text-2xl text-berry dark:text-berry-petal mb-2"></i>
-            <p class="text-sm font-medium">Click or drag &amp; drop an image file here</p>
-            <p class="text-xs text-ink-mutedLight dark:text-ink-mutedDark mt-1">PNG, JPG, WEBP, GIF supported</p>
-          </div>
-
-          <!-- URL Input Box -->
-          <div id="image-url-box" class="hidden">
-            <input type="url" id="art-url-input" placeholder="https://example.com/my-artwork.jpg" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal" />
-          </div>
-
-          <!-- Live Image Preview -->
-          <div id="image-preview-wrapper" class="hidden mt-3 relative rounded-xl overflow-hidden border border-roseBorder-light dark:border-roseBorder-dark bg-canvas-light dark:bg-canvas-dark">
-            <img id="image-preview" src="" alt="Preview" class="max-h-52 w-full object-contain mx-auto" />
-            <button type="button" id="clear-image-btn" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-ink-light/80 text-white text-xs hover:bg-ink-light transition">
-              Remove
-            </button>
-          </div>
-        </div>
-
         <!-- Title & Year -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="sm:col-span-2">
-            <label for="art-title" class="block text-sm font-medium mb-1">Artwork Title <span class="text-berry dark:text-berry-petal">*</span></label>
-            <input type="text" id="art-title" required placeholder="e.g., Neon Solitude" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal" />
+            <label for="art-title" class="block text-sm font-medium mb-1">Work Title <span class="text-berry dark:text-berry-petal">*</span></label>
+            <input type="text" id="art-title" required placeholder="e.g., Campus Pulse Documentary" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal" />
           </div>
           <div>
             <label for="art-year" class="block text-sm font-medium mb-1">Year</label>
@@ -366,10 +332,10 @@
             <label for="art-category" class="block text-sm font-medium mb-1">Category</label>
             <select id="art-category" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal">
               <option value="Video">Video</option>
+              <option value="Articles">Articles</option>
               <option value="Graphic Design">Graphic Design</option>
               <option value="Illustration">Illustration</option>
               <option value="Photography">Photography</option>
-              <option value="Articles">Articles</option>
             </select>
           </div>
           <div>
@@ -378,16 +344,98 @@
           </div>
         </div>
 
+        <!-- VIDEO ATTACHMENT SECTION -->
+        <div id="video-attachment-section" class="p-4 rounded-2xl bg-canvas-light/85 dark:bg-canvas-dark/70 border border-berry/35 dark:border-berry-petal/35 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-sm font-semibold text-berry dark:text-berry-petal flex items-center gap-2">
+              <i class="fa-solid fa-film"></i>
+              <span>Attach Video <span id="video-badge-hint" class="text-xs font-normal text-ink-mutedLight dark:text-ink-mutedDark">(MP4, YouTube, Vimeo, Drive)</span></span>
+            </label>
+            <span id="video-category-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-berry-soft dark:bg-berry/30 text-berry dark:text-berry-petal">Recommended</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 mb-2.5">
+            <button type="button" id="tab-upload-video" class="py-2 px-3 rounded-xl text-xs font-semibold btn-rose-gradient text-white dark:text-canvas-dark transition">
+              <i class="fa-solid fa-video mr-1"></i> Upload Video File
+            </button>
+            <button type="button" id="tab-video-url" class="py-2 px-3 rounded-xl text-xs font-semibold bg-berry-soft/60 text-ink-light dark:bg-surface-dark dark:text-ink-mutedDark transition">
+              <i class="fa-solid fa-link mr-1"></i> Paste Video Link
+            </button>
+          </div>
+
+          <!-- Video File Dropzone -->
+          <div id="upload-video-box" class="border-2 border-dashed border-roseBorder-light dark:border-roseBorder-dark bg-surface-light/80 dark:bg-surface-dark/60 rounded-xl p-4 text-center hover:border-berry dark:hover:border-berry-petal transition cursor-pointer relative">
+            <input type="file" id="art-video-file-input" accept="video/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+            <i class="fa-solid fa-clapperboard text-xl text-berry dark:text-berry-petal mb-1.5"></i>
+            <p class="text-xs sm:text-sm font-medium">Click or drag &amp; drop a video file here</p>
+            <p class="text-[11px] text-ink-mutedLight dark:text-ink-mutedDark mt-0.5">MP4, WEBM, MOV supported &bull; Auto-captures cover frame</p>
+          </div>
+
+          <!-- Video URL Input Box -->
+          <div id="video-url-box" class="hidden">
+            <input type="url" id="art-video-url-input" placeholder="https://youtube.com/watch?v=... or https://vimeo.com/... or .mp4 URL" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-surface-light dark:bg-surface-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal" />
+            <p class="text-[11px] text-ink-mutedLight dark:text-ink-mutedDark mt-1">Supports YouTube, YouTube Shorts, Vimeo, Google Drive share links, or direct .mp4 URLs.</p>
+          </div>
+
+          <!-- Live Video Preview -->
+          <div id="video-preview-wrapper" class="hidden mt-3 relative rounded-xl overflow-hidden border border-roseBorder-light dark:border-roseBorder-dark bg-black/90">
+            <div id="video-preview-container" class="w-full"></div>
+            <div class="flex items-center justify-between px-3 py-2 bg-surface-light dark:bg-surface-dark border-t border-roseBorder-light dark:border-roseBorder-dark text-xs">
+              <span id="video-file-meta" class="truncate text-ink-mutedLight dark:text-ink-mutedDark font-medium">Video attached</span>
+              <button type="button" id="clear-video-btn" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-semibold hover:opacity-90 transition shrink-0 ml-2">
+                Remove Video
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cover Image Source Selector (Upload File or Paste URL) -->
+        <div>
+          <label class="block text-sm font-medium mb-1.5">
+            Cover Image / Thumbnail 
+            <span id="image-required-indicator" class="text-xs font-normal text-ink-mutedLight dark:text-ink-mutedDark">(Required unless video is attached)</span>
+          </label>
+          <div class="grid grid-cols-2 gap-2 mb-2">
+            <button type="button" id="tab-upload-file" class="py-2 px-3 rounded-xl text-xs font-semibold btn-rose-gradient text-white dark:text-canvas-dark transition">
+              <i class="fa-solid fa-upload mr-1"></i> Upload Image
+            </button>
+            <button type="button" id="tab-image-url" class="py-2 px-3 rounded-xl text-xs font-semibold bg-berry-soft/60 text-ink-light dark:bg-canvas-dark dark:text-ink-mutedDark transition">
+              <i class="fa-solid fa-link mr-1"></i> Paste Image URL
+            </button>
+          </div>
+
+          <!-- File Dropzone -->
+          <div id="upload-file-box" class="border-2 border-dashed border-roseBorder-light dark:border-roseBorder-dark bg-canvas-light/60 dark:bg-canvas-dark/50 rounded-xl p-4 text-center hover:border-berry dark:hover:border-berry-petal transition cursor-pointer relative">
+            <input type="file" id="art-file-input" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+            <i class="fa-regular fa-image text-xl text-berry dark:text-berry-petal mb-1.5"></i>
+            <p class="text-xs sm:text-sm font-medium">Click or drag &amp; drop a cover image here</p>
+            <p class="text-[11px] text-ink-mutedLight dark:text-ink-mutedDark mt-0.5">PNG, JPG, WEBP, GIF supported</p>
+          </div>
+
+          <!-- URL Input Box -->
+          <div id="image-url-box" class="hidden">
+            <input type="url" id="art-url-input" placeholder="https://example.com/my-artwork.jpg" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal" />
+          </div>
+
+          <!-- Live Image Preview -->
+          <div id="image-preview-wrapper" class="hidden mt-3 relative rounded-xl overflow-hidden border border-roseBorder-light dark:border-roseBorder-dark bg-canvas-light dark:bg-canvas-dark">
+            <img id="image-preview" src="" alt="Preview" class="max-h-44 w-full object-contain mx-auto" />
+            <button type="button" id="clear-image-btn" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-ink-light/80 text-white text-xs hover:bg-ink-light transition">
+              Remove
+            </button>
+          </div>
+        </div>
+
         <!-- Description / Artist Notes or Article Excerpt -->
         <div>
           <label for="art-description" class="block text-sm font-medium mb-1">Concept, Artist Notes &amp; Article Content</label>
-          <textarea id="art-description" rows="4" placeholder="Share the story, inspiration, or paste your article text / excerpt here..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal"></textarea>
+          <textarea id="art-description" rows="4" placeholder="Share the story, broadcast script notes, or paste your article text / excerpt here..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal"></textarea>
         </div>
 
         <!-- Tags -->
         <div>
           <label for="art-tags" class="block text-sm font-medium mb-1">Tags <span class="text-xs text-ink-mutedLight dark:text-ink-mutedDark font-normal">(comma separated)</span></label>
-          <input type="text" id="art-tags" placeholder="e.g., editorial, typography, portrait, minimal" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal" />
+          <input type="text" id="art-tags" placeholder="e.g., broadcast, documentary, editorial, portrait" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal" />
         </div>
 
         <!-- Submit Buttons -->
@@ -396,7 +444,7 @@
             Cancel
           </button>
           <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold btn-rose-gradient text-white dark:text-canvas-dark transition shadow-sm">
-            Save Artwork
+            Save Work
           </button>
         </div>
       </form>
@@ -404,79 +452,31 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: ARTWORK LIGHTBOX / DETAIL VIEWER                             -->
+  <!-- MODAL 2: LIGHTBOX / DETAIL & VIDEO PLAYER VIEWER                      -->
   <!-- ===================================================================== -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-[#221018]/80 backdrop-blur-md">
     <div class="bg-surface-light dark:bg-surface-dark border border-roseBorder-light dark:border-roseBorder-dark rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-hidden shadow-2xl flex flex-col lg:flex-row">
       
-      <!-- Left: Artwork Image Showcase -->
-      <div class="lg:w-3/5 bg-canvas-light dark:bg-canvas-dark flex items-center justify-center p-4 sm:p-8 relative min-h-[300px] max-h-[55vh] lg:max-h-[92vh]">
-        <img id="lb-image" src="" alt="Artwork Detail" class="max-h-full max-w-full object-contain rounded-xl rose-shadow" />
+      <!-- Left: Artwork Image OR Interactive Video Showcase -->
+      <div class="lg:w-3/5 bg-canvas-light dark:bg-canvas-dark flex flex-col items-center justify-center p-4 sm:p-6 relative min-h-[300px] max-h-[58vh] lg:max-h-[92vh]">
+        <!-- Media Toggle (Shown only when item has BOTH a video and a custom cover image) -->
+        <div id="lb-media-toggle" class="hidden mb-3 inline-flex items-center gap-1.5 p-1 rounded-xl bg-surface-light/90 dark:bg-surface-dark/90 border border-roseBorder-light dark:border-roseBorder-dark shadow-sm z-10">
+          <button type="button" id="lb-show-video-btn" class="px-3 py-1 rounded-lg text-xs font-semibold btn-rose-gradient text-white dark:text-canvas-dark transition">
+            <i class="fa-solid fa-play mr-1"></i> Watch Video
+          </button>
+          <button type="button" id="lb-show-cover-btn" class="px-3 py-1 rounded-lg text-xs font-medium text-ink-mutedLight dark:text-ink-mutedDark hover:text-berry transition">
+            <i class="fa-regular fa-image mr-1"></i> Cover Image
+          </button>
+        </div>
+
+        <!-- Dynamic Media Stage (Video Player or Image) -->
+        <div id="lb-media-stage" class="w-full h-full flex items-center justify-center overflow-hidden">
+          <img id="lb-image" src="" alt="Artwork Detail" class="max-h-[48vh] lg:max-h-[82vh] max-w-full object-contain rounded-xl rose-shadow" />
+        </div>
       </div>
 
       <!-- Right: Artwork Metadata & Controls -->
-      <div class="lg:w-2/5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto max-h-[37vh] lg:max-h-[92vh]">
-        <div>
-          <div class="flex items-start justify-between gap-4 mb-3">
-            <span id="lb-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-berry-soft dark:bg-berry/25 text-berry dark:text-berry-petal border border-roseBorder-light dark:border-roseBorder-dark">
-              Video
-            </span>
-            <button id="close-lightbox-btn" class="w-9 h-9 rounded-xl flex items-center justify-center text-ink-mutedLight dark:text-ink-mutedDark hover:bg-berry-soft/60 dark:hover:bg-canvas-dark transition shrink-0">
-              <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
-          </div>
-
-          <h2 id="lb-title" class="font-serif text-3xl sm:text-4xl font-bold mb-1 leading-tight">Artwork Title</h2>
-          <p class="text-sm text-ink-mutedLight dark:text-ink-mutedDark mb-5">
-            <span id="lb-year">2026</span> &bull; <span id="lb-medium">Broadcast Production</span>
-          </p>
-
-          <div class="prose prose-sm dark:prose-invert mb-6">
-            <h4 class="text-xs uppercase tracking-wider text-berry dark:text-berry-petal font-semibold mb-1.5">Story &amp; Details</h4>
-            <p id="lb-description" class="text-ink-light/90 dark:text-ink-dark/90 leading-relaxed text-sm whitespace-pre-line">
-              Description goes here.
-            </p>
-          </div>
-
-          <div id="lb-tags-container" class="flex flex-wrap gap-1.5 mb-6">
-            <!-- Tags injected dynamically -->
-          </div>
-        </div>
-
-        <!-- Bottom Action Bar inside Lightbox -->
-        <div class="pt-4 border-t border-roseBorder-light dark:border-roseBorder-dark flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <button id="lb-fav-btn" class="px-3.5 py-2 rounded-xl text-sm font-medium border border-roseBorder-light dark:border-roseBorder-dark hover:bg-berry-soft/60 dark:hover:bg-canvas-dark transition flex items-center gap-2">
-              <i class="fa-regular fa-heart"></i> <span>Favorite</span>
-            </button>
-            <button id="lb-edit-btn" class="px-3.5 py-2 rounded-xl text-sm font-medium border border-roseBorder-light dark:border-roseBorder-dark hover:bg-berry-soft/60 dark:hover:bg-canvas-dark transition flex items-center gap-2">
-              <i class="fa-regular fa-pen-to-square"></i> <span>Edit</span>
-            </button>
-          </div>
-
-          <!-- Delete with inline confirmation -->
-          <button id="lb-delete-btn" class="px-3.5 py-2 rounded-xl text-sm font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-100/70 dark:hover:bg-rose-950/50 transition flex items-center gap-1.5">
-            <i class="fa-regular fa-trash-can"></i> <span id="lb-delete-label">Delete</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: CUSTOMIZE STUDIO / ARTIST PROFILE MODAL                      -->
-  <!-- ===================================================================== -->
-  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2B121B]/60 backdrop-blur-sm">
-    <div class="bg-surface-light dark:bg-surface-dark border border-roseBorder-light dark:border-roseBorder-dark rounded-2xl max-w-md w-full shadow-2xl p-6 sm:p-8">
-      <div class="flex items-center justify-between mb-5">
-        <h2 class="font-serif text-2xl font-bold">Customize Studio Info</h2>
-        <button id="close-profile-modal" class="w-8 h-8 rounded-xl flex items-center justify-center text-ink-mutedLight dark:text-ink-mutedDark hover:bg-berry-soft/60 dark:hover:bg-canvas-dark transition">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <form id="profile-form" class="space-y-4">
-        <div>
+      <div class="lg:w-2/5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto max-h-[34vh] lg:max-h-[92vh]">
           <label for="input-studio-name" class="block text-sm font-medium mb-1">Studio / Artist Name</label>
           <input type="text" id="input-studio-name" required class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-canvas-light dark:bg-canvas-dark border border-roseBorder-light dark:border-roseBorder-dark focus:outline-none focus:ring-2 focus:ring-berry dark:focus:ring-berry-petal" />
         </div>
@@ -498,23 +498,39 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC (IN-MEMORY STATE + INTERACTIVE GALLERY)             -->
+  <!-- APPLICATION LOGIC (LOCALSTORAGE + VIDEO & GALLERY SUPPORT)            -->
   <!-- ===================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // Set footer year
       document.getElementById('current-year').textContent = new Date().getFullYear();
 
+      const STORAGE_KEY_WORKS = 'adawiah_archieve_works_v2';
+      const STORAGE_KEY_PROFILE = 'adawiah_archieve_profile_v2';
+
       // -------------------------------------------------------------------
-      // 1. INITIAL STATE & CURATED SAMPLE ARTWORKS
+      // 1. INITIAL STATE & CURATED SAMPLE ARTWORKS (WITH PLAYABLE VIDEO)
       // -------------------------------------------------------------------
-      let studioProfile = {
+      const defaultProfile = {
         name: 'Adawiah Archieve',
         headline: 'Visual Stories, Illustrations & Creative Experiments.',
         bio: 'Welcome to my digital archive, a curated space documenting my visual art, journalism articles, digital illustrations, poster designs, and mixed-media explorations.'
       };
 
-      let artworks = [
+      const defaultArtworks = [
+        {
+          id: 'art-1',
+          title: 'Campus Pulse: Documentary Short',
+          year: 2026,
+          category: 'Video',
+          medium: 'Premiere Pro & Broadcast Production',
+          description: 'A short-form video documentary capturing student journalism behind the scenes, complete with interviews, b-roll sequences, and sound design. Click play to watch the broadcast reel directly in the archive.',
+          tags: ['video-production', 'documentary', 'broadcast'],
+          imageUrl: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80',
+          videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+          favorite: true,
+          createdAt: 1700000008
+        },
         {
           id: 'art-7',
           title: 'Voices Behind the Lens: Youth Culture in Urban Spaces',
@@ -524,20 +540,22 @@
           description: 'An investigative feature exploring how young Malaysian creatives reclaim heritage streets through independent zines, street photography, and community art spaces.\n\nPublished as part of an editorial journalism series examining modern storytelling across print and digital media.',
           tags: ['journalism', 'feature-article', 'editorial', 'culture'],
           imageUrl: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80',
+          videoUrl: '',
           favorite: true,
           createdAt: 1700000007
         },
         {
-          id: 'art-1',
-          title: 'Campus Pulse: Documentary Short',
+          id: 'art-5',
+          title: 'Midnight Newsroom Reel',
           year: 2026,
           category: 'Video',
-          medium: 'Premiere Pro & Broadcast Production',
-          description: 'A short-form video documentary capturing student journalism behind the scenes, complete with interviews, b-roll sequences, and sound design.',
-          tags: ['video-production', 'documentary', 'broadcast'],
-          imageUrl: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80',
-          favorite: true,
-          createdAt: 1700000001
+          medium: 'DaVinci Resolve & Field Camera',
+          description: 'Visual storytelling reel highlighting live event coverage, mobile journalism framing, and fast-paced editorial cuts.',
+          tags: ['video-editing', 'mojo', 'reel'],
+          imageUrl: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=900&q=80',
+          videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+          favorite: false,
+          createdAt: 1700000005
         },
         {
           id: 'art-2',
@@ -548,6 +566,7 @@
           description: 'Minimalist geometric poster series balancing bold Swiss typography with primary shapes and negative space.',
           tags: ['typography', 'poster', 'minimalism', 'geometric'],
           imageUrl: 'https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&w=900&q=80',
+          videoUrl: '',
           favorite: false,
           createdAt: 1700000002
         },
@@ -560,6 +579,7 @@
           description: 'Hand-drawn botanical linework layered with subtle watercolor textures to capture organic movement.',
           tags: ['botanical', 'ink', 'line-art'],
           imageUrl: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=80',
+          videoUrl: '',
           favorite: false,
           createdAt: 1700000003
         },
@@ -572,20 +592,9 @@
           description: 'Shadows cutting across brutalist concrete facades during golden hour.',
           tags: ['monochrome', 'architecture', 'minimal'],
           imageUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80',
+          videoUrl: '',
           favorite: false,
           createdAt: 1700000004
-        },
-        {
-          id: 'art-5',
-          title: 'Midnight Newsroom Reel',
-          year: 2026,
-          category: 'Video',
-          medium: 'DaVinci Resolve & Field Camera',
-          description: 'Visual storytelling reel highlighting live event coverage, mobile journalism framing, and fast-paced editorial cuts.',
-          tags: ['video-editing', 'mojo', 'reel'],
-          imageUrl: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=900&q=80',
-          favorite: false,
-          createdAt: 1700000005
         },
         {
           id: 'art-6',
@@ -596,10 +605,39 @@
           description: 'Spread layout design for an independent visual culture magazine focusing on experimental grid systems.',
           tags: ['editorial', 'layout', 'print'],
           imageUrl: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80',
+          videoUrl: '',
           favorite: false,
           createdAt: 1700000006
         }
       ];
+
+      let studioProfile = { ...defaultProfile };
+      let artworks = [...defaultArtworks];
+
+      try {
+        const savedProfile = localStorage.getItem(STORAGE_KEY_PROFILE);
+        if (savedProfile) studioProfile = JSON.parse(savedProfile);
+        const savedWorks = localStorage.getItem(STORAGE_KEY_WORKS);
+        if (savedWorks) artworks = JSON.parse(savedWorks);
+      } catch (err) {
+        console.warn('Could not read from localStorage:', err);
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(studioProfile));
+          // Avoid blowing up localStorage with huge raw video data URLs; keep blob/object URLs in session memory
+          const serializableWorks = artworks.map(item => {
+            if (item.videoUrl && item.videoUrl.startsWith('blob:')) {
+              return { ...item, videoUrl: '' };
+            }
+            return item;
+          });
+          localStorage.setItem(STORAGE_KEY_WORKS, JSON.stringify(serializableWorks));
+        } catch (err) {
+          console.warn('Storage quota exceeded (large local file kept in active session):', err);
+        }
+      }
 
       let activeCategory = 'All';
       let searchQuery = '';
@@ -607,9 +645,122 @@
       let currentLightboxId = null;
       let deleteConfirmTimeout = null;
       let uploadedImageDataUrl = '';
+      let uploadedVideoObjectUrl = '';
+      let uploadedVideoFileName = '';
 
       // -------------------------------------------------------------------
-      // 2. DOM ELEMENT REFERENCES
+      // 2. VIDEO URL PARSING & THUMBNAIL EXTRACTION HELPERS
+      // -------------------------------------------------------------------
+      function parseVideoSource(rawUrl) {
+        if (!rawUrl) return null;
+        const url = rawUrl.trim();
+
+        // Uploaded local file (blob: or data:video)
+        if (url.startsWith('blob:') || url.startsWith('data:video')) {
+          return { type: 'native', src: url };
+        }
+
+        // YouTube (watch, youtu.be, shorts, embed)
+        const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        if (ytMatch && ytMatch[1]) {
+          const videoId = ytMatch[1];
+          return {
+            type: 'youtube',
+            id: videoId,
+            embedUrl: `https://www.youtube.com/embed/${videoId}?rel=0`,
+            thumbnailUrl: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
+          };
+        }
+
+        // Vimeo
+        const vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+        if (vimeoMatch && vimeoMatch[1]) {
+          const videoId = vimeoMatch[1];
+          return {
+            type: 'vimeo',
+            id: videoId,
+            embedUrl: `https://player.vimeo.com/video/${videoId}`
+          };
+        }
+
+        // Google Drive file link
+        const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (driveMatch && driveMatch[1]) {
+          return {
+            type: 'drive',
+            embedUrl: `https://drive.google.com/file/d/${driveMatch[1]}/preview`
+          };
+        }
+
+        // Direct video files (.mp4, .webm, .ogg, .mov) or fallback native video
+        return { type: 'native', src: url };
+      }
+
+      function buildVideoPlayerHTML(videoInfo, isCompact = false) {
+        if (!videoInfo) return '';
+        if (videoInfo.type === 'native') {
+          const heightClass = isCompact ? 'max-h-48' : 'max-h-[50vh] lg:max-h-[78vh]';
+          return `
+            <video src="${videoInfo.src}" controls playsinline preload="metadata" class="w-full ${heightClass} rounded-xl bg-black shadow-lg">
+              Your browser does not support HTML5 video playback.
+            </video>
+          `;
+        }
+        const aspectClass = isCompact ? 'aspect-video max-h-48' : 'w-full aspect-video max-h-[50vh] lg:max-h-[75vh]';
+        return `
+          <div class="${aspectClass} w-full rounded-xl overflow-hidden bg-black shadow-lg">
+            <iframe 
+              src="${videoInfo.embedUrl}" 
+              class="w-full h-full border-0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+              allowfullscreen
+            ></iframe>
+          </div>
+        `;
+      }
+
+      function captureVideoThumbnail(videoFile) {
+        return new Promise((resolve) => {
+          try {
+            const tempVideo = document.createElement('video');
+            const tempUrl = URL.createObjectURL(videoFile);
+            tempVideo.src = tempUrl;
+            tempVideo.muted = true;
+            tempVideo.playsInline = true;
+            tempVideo.crossOrigin = 'anonymous';
+
+            tempVideo.addEventListener('loadeddata', () => {
+              tempVideo.currentTime = Math.min(1, tempVideo.duration / 3 || 0.5);
+            });
+
+            tempVideo.addEventListener('seeked', () => {
+              try {
+                const canvas = document.createElement('canvas');
+                canvas.width = tempVideo.videoWidth || 800;
+                canvas.height = tempVideo.videoHeight || 450;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(tempVideo, 0, 0, canvas.width, canvas.height);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                URL.revokeObjectURL(tempUrl);
+                resolve(dataUrl);
+              } catch (e) {
+                URL.revokeObjectURL(tempUrl);
+                resolve('');
+              }
+            });
+
+            tempVideo.addEventListener('error', () => {
+              URL.revokeObjectURL(tempUrl);
+              resolve('');
+            });
+          } catch (err) {
+            resolve('');
+          }
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 3. DOM ELEMENT REFERENCES
       // -------------------------------------------------------------------
       const galleryContainer = document.getElementById('gallery-container');
       const emptyState = document.getElementById('empty-state');
@@ -633,6 +784,19 @@
       const artMediumInput = document.getElementById('art-medium');
       const artDescInput = document.getElementById('art-description');
       const artTagsInput = document.getElementById('art-tags');
+      const videoCategoryPill = document.getElementById('video-category-pill');
+
+      // Video Upload / URL Tabs
+      const tabUploadVideo = document.getElementById('tab-upload-video');
+      const tabVideoUrl = document.getElementById('tab-video-url');
+      const uploadVideoBox = document.getElementById('upload-video-box');
+      const videoUrlBox = document.getElementById('video-url-box');
+      const artVideoFileInput = document.getElementById('art-video-file-input');
+      const artVideoUrlInput = document.getElementById('art-video-url-input');
+      const videoPreviewWrapper = document.getElementById('video-preview-wrapper');
+      const videoPreviewContainer = document.getElementById('video-preview-container');
+      const videoFileMeta = document.getElementById('video-file-meta');
+      const clearVideoBtn = document.getElementById('clear-video-btn');
 
       // Image Upload / URL Tabs
       const tabUploadFile = document.getElementById('tab-upload-file');
@@ -647,7 +811,10 @@
 
       // Lightbox Modal
       const lightboxModal = document.getElementById('lightbox-modal');
-      const lbImage = document.getElementById('lb-image');
+      const lbMediaStage = document.getElementById('lb-media-stage');
+      const lbMediaToggle = document.getElementById('lb-media-toggle');
+      const lbShowVideoBtn = document.getElementById('lb-show-video-btn');
+      const lbShowCoverBtn = document.getElementById('lb-show-cover-btn');
       const lbCategory = document.getElementById('lb-category');
       const lbTitle = document.getElementById('lb-title');
       const lbYear = document.getElementById('lb-year');
@@ -663,8 +830,18 @@
       const profileModal = document.getElementById('profile-modal');
       const profileForm = document.getElementById('profile-form');
 
+      // Apply loaded studio profile
+      function applyProfileToUI() {
+        document.getElementById('header-artist-name').textContent = studioProfile.name;
+        document.getElementById('footer-artist-name').textContent = studioProfile.name;
+        document.getElementById('hero-title').textContent = studioProfile.headline;
+        document.getElementById('hero-bio').textContent = studioProfile.bio;
+        document.title = `${studioProfile.name} | Creative Artwork Portfolio`;
+      }
+      applyProfileToUI();
+
       // -------------------------------------------------------------------
-      // 3. TOAST NOTIFICATION SYSTEM
+      // 4. TOAST NOTIFICATION SYSTEM
       // -------------------------------------------------------------------
       function showToast(message, type = 'success') {
         const toastContainer = document.getElementById('toast-container');
@@ -685,7 +862,7 @@
       }
 
       // -------------------------------------------------------------------
-      // 4. RENDER GALLERY & STATS
+      // 5. RENDER GALLERY & STATS
       // -------------------------------------------------------------------
       function updateStats() {
         statTotal.textContent = artworks.length;
@@ -734,20 +911,40 @@
           card.className = 'masonry-item artwork-card group relative rounded-2xl overflow-hidden bg-surface-light dark:bg-surface-dark border border-roseBorder-light dark:border-roseBorder-dark rose-shadow rose-shadow-hover transition-all duration-300 cursor-pointer';
           card.dataset.id = art.id;
 
+          const hasVideo = Boolean(art.videoUrl && art.videoUrl.trim());
           const favIconClass = art.favorite ? 'fa-solid fa-heart text-berry-petal' : 'fa-regular fa-heart text-white';
+          const fallbackPoster = hasVideo
+            ? 'https://placehold.co/800x500/2b121b/f9d6e2?text=Video+Feature'
+            : 'https://placehold.co/800x600/f9d6e2/9e3b5a?text=Artwork+Preview';
 
           card.innerHTML = `
             <div class="relative overflow-hidden bg-berry-soft/40 dark:bg-canvas-dark">
               <img 
-                src="${art.imageUrl}" 
+                src="${art.imageUrl || fallbackPoster}" 
                 alt="${art.title}" 
                 loading="lazy"
-                onerror="this.src='https://placehold.co/800x600/f9d6e2/9e3b5a?text=Artwork+Preview'"
+                onerror="this.src='${fallbackPoster}'"
                 class="w-full h-auto object-cover block"
               />
+
+              ${hasVideo ? `
+                <!-- Glassmorphic Play Video Badge Overlay -->
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <div class="w-14 h-14 rounded-full bg-berry/80 dark:bg-berry-petal/85 backdrop-blur-md text-white dark:text-canvas-dark flex items-center justify-center shadow-lg border border-white/40 group-hover:scale-110 transition-transform duration-300">
+                    <i class="fa-solid fa-play text-lg ml-0.5"></i>
+                  </div>
+                </div>
+                <div class="absolute top-3 left-3 group-hover:opacity-0 transition-opacity duration-200 pointer-events-none">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold tracking-wide uppercase bg-[#2B121B]/75 backdrop-blur-md text-berry-soft border border-white/15">
+                    <i class="fa-solid fa-video text-[10px] text-berry-petal"></i> Video
+                  </span>
+                </div>
+              ` : ''}
+
               <div class="absolute inset-0 bg-gradient-to-t from-[#2B121B]/85 via-[#2B121B]/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-4">
                 <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-berry/85 backdrop-blur-md text-white">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-berry/85 backdrop-blur-md text-white inline-flex items-center gap-1.5">
+                    ${hasVideo ? '<i class="fa-solid fa-play text-[10px]"></i>' : ''}
                     ${art.category}
                   </span>
                   <button type="button" class="card-fav-btn w-9 h-9 rounded-xl bg-[#2B121B]/60 backdrop-blur-md hover:bg-berry/80 flex items-center justify-center transition" data-id="${art.id}" aria-label="Toggle Favorite">
@@ -763,7 +960,10 @@
             <div class="p-4 flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <h3 class="font-serif font-bold text-lg truncate text-ink-light dark:text-ink-dark group-hover:text-berry dark:group-hover:text-berry-petal transition-colors">${art.title}</h3>
-                <p class="text-xs text-ink-mutedLight dark:text-ink-mutedDark truncate">${art.category} &bull; ${art.year}</p>
+                <p class="text-xs text-ink-mutedLight dark:text-ink-mutedDark truncate flex items-center gap-1.5">
+                  <span>${art.category} &bull; ${art.year}</span>
+                  ${hasVideo ? '<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-berry-soft dark:bg-berry/25 text-berry dark:text-berry-petal font-semibold text-[10px]"><i class="fa-solid fa-play text-[8px]"></i> Playable</span>' : ''}
+                </p>
               </div>
               ${art.favorite ? '<i class="fa-solid fa-heart text-berry dark:text-berry-petal text-xs shrink-0"></i>' : ''}
             </div>
@@ -783,12 +983,13 @@
       }
 
       // -------------------------------------------------------------------
-      // 5. FAVORITE, ADD, EDIT & DELETE LOGIC
+      // 6. FAVORITE, ADD, EDIT & DELETE LOGIC (INCLUDING VIDEO ATTACHMENTS)
       // -------------------------------------------------------------------
       function toggleFavorite(id) {
         const art = artworks.find(item => item.id === id);
         if (!art) return;
         art.favorite = !art.favorite;
+        persistState();
         renderGallery();
         if (currentLightboxId === id) {
           updateLightboxFavButton(art.favorite);
@@ -796,14 +997,116 @@
         showToast(art.favorite ? 'Added to Favorites' : 'Removed from Favorites');
       }
 
+      function updateCategoryVideoHint() {
+        if (artCategoryInput.value === 'Video') {
+          videoCategoryPill.textContent = 'Video Category Active';
+          videoCategoryPill.classList.remove('hidden');
+        } else {
+          videoCategoryPill.textContent = 'Optional Attachment';
+        }
+      }
+      artCategoryInput.addEventListener('change', updateCategoryVideoHint);
+
+      function switchVideoTab(mode) {
+        if (mode === 'file') {
+          tabUploadVideo.className = 'py-2 px-3 rounded-xl text-xs font-semibold btn-rose-gradient text-white dark:text-canvas-dark transition';
+          tabVideoUrl.className = 'py-2 px-3 rounded-xl text-xs font-semibold bg-berry-soft/60 text-ink-light dark:bg-surface-dark dark:text-ink-mutedDark transition';
+          uploadVideoBox.classList.remove('hidden');
+          videoUrlBox.classList.add('hidden');
+        } else {
+          tabVideoUrl.className = 'py-2 px-3 rounded-xl text-xs font-semibold btn-rose-gradient text-white dark:text-canvas-dark transition';
+          tabUploadVideo.className = 'py-2 px-3 rounded-xl text-xs font-semibold bg-berry-soft/60 text-ink-light dark:bg-surface-dark dark:text-ink-mutedDark transition';
+          videoUrlBox.classList.remove('hidden');
+          uploadVideoBox.classList.add('hidden');
+        }
+      }
+
+      function showVideoPreview(videoUrl, labelText = 'Video ready to play') {
+        const parsed = parseVideoSource(videoUrl);
+        if (!parsed) {
+          videoPreviewWrapper.classList.add('hidden');
+          videoPreviewContainer.innerHTML = '';
+          return;
+        }
+        videoPreviewContainer.innerHTML = buildVideoPlayerHTML(parsed, true);
+        videoFileMeta.textContent = labelText;
+        videoPreviewWrapper.classList.remove('hidden');
+      }
+
+      tabUploadVideo.addEventListener('click', () => switchVideoTab('file'));
+      tabVideoUrl.addEventListener('click', () => switchVideoTab('url'));
+
+      artVideoFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        if (uploadedVideoObjectUrl) {
+          URL.revokeObjectURL(uploadedVideoObjectUrl);
+        }
+        uploadedVideoObjectUrl = URL.createObjectURL(file);
+        uploadedVideoFileName = file.name;
+        artVideoUrlInput.value = '';
+
+        const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+        showVideoPreview(uploadedVideoObjectUrl, `${file.name} (${sizeMB} MB)`);
+
+        // Automatically capture cover frame if user hasn't set a cover image yet
+        if (!uploadedImageDataUrl && !artUrlInput.value.trim()) {
+          const capturedThumb = await captureVideoThumbnail(file);
+          if (capturedThumb) {
+            uploadedImageDataUrl = capturedThumb;
+            showImagePreview(capturedThumb);
+            showToast('Auto-captured cover thumbnail from your video!');
+          }
+        }
+      });
+
+      artVideoUrlInput.addEventListener('input', () => {
+        const url = artVideoUrlInput.value.trim();
+        if (url) {
+          uploadedVideoObjectUrl = '';
+          uploadedVideoFileName = '';
+          const parsed = parseVideoSource(url);
+          const sourceLabel = parsed.type === 'youtube' ? 'YouTube Video Linked' :
+                              parsed.type === 'vimeo' ? 'Vimeo Video Linked' :
+                              parsed.type === 'drive' ? 'Google Drive Video Linked' : 'External Video URL';
+          showVideoPreview(url, sourceLabel);
+
+          // Automatically pull YouTube thumbnail if no cover image is set yet
+          if (parsed.type === 'youtube' && parsed.thumbnailUrl && !uploadedImageDataUrl && !artUrlInput.value.trim()) {
+            artUrlInput.value = parsed.thumbnailUrl;
+            showImagePreview(parsed.thumbnailUrl);
+          }
+        } else {
+          videoPreviewWrapper.classList.add('hidden');
+          videoPreviewContainer.innerHTML = '';
+        }
+      });
+
+      clearVideoBtn.addEventListener('click', () => {
+        if (uploadedVideoObjectUrl) {
+          URL.revokeObjectURL(uploadedVideoObjectUrl);
+        }
+        uploadedVideoObjectUrl = '';
+        uploadedVideoFileName = '';
+        artVideoFileInput.value = '';
+        artVideoUrlInput.value = '';
+        videoPreviewContainer.innerHTML = '';
+        videoPreviewWrapper.classList.add('hidden');
+      });
+
       function openAddModal(artworkToEdit = null) {
         artworkForm.reset();
         uploadedImageDataUrl = '';
+        uploadedVideoObjectUrl = '';
+        uploadedVideoFileName = '';
         imagePreviewWrapper.classList.add('hidden');
         imagePreview.src = '';
+        videoPreviewWrapper.classList.add('hidden');
+        videoPreviewContainer.innerHTML = '';
 
         if (artworkToEdit) {
-          modalFormTitle.textContent = 'Edit Artwork';
+          modalFormTitle.textContent = 'Edit Work';
           artIdInput.value = artworkToEdit.id;
           artTitleInput.value = artworkToEdit.title;
           artYearInput.value = artworkToEdit.year;
@@ -812,26 +1115,50 @@
           artDescInput.value = artworkToEdit.description;
           artTagsInput.value = artworkToEdit.tags.join(', ');
 
-          if (artworkToEdit.imageUrl.startsWith('data:')) {
-            uploadedImageDataUrl = artworkToEdit.imageUrl;
-            switchImageTab('file');
+          // Restore cover image state
+          if (artworkToEdit.imageUrl) {
+            if (artworkToEdit.imageUrl.startsWith('data:')) {
+              uploadedImageDataUrl = artworkToEdit.imageUrl;
+              switchImageTab('file');
+            } else {
+              artUrlInput.value = artworkToEdit.imageUrl;
+              switchImageTab('url');
+            }
+            showImagePreview(artworkToEdit.imageUrl);
           } else {
-            artUrlInput.value = artworkToEdit.imageUrl;
-            switchImageTab('url');
+            switchImageTab('file');
           }
-          showImagePreview(artworkToEdit.imageUrl);
+
+          // Restore video state
+          if (artworkToEdit.videoUrl) {
+            if (artworkToEdit.videoUrl.startsWith('blob:')) {
+              uploadedVideoObjectUrl = artworkToEdit.videoUrl;
+              switchVideoTab('file');
+              showVideoPreview(artworkToEdit.videoUrl, 'Uploaded local video');
+            } else {
+              artVideoUrlInput.value = artworkToEdit.videoUrl;
+              switchVideoTab('url');
+              showVideoPreview(artworkToEdit.videoUrl, 'Attached video link');
+            }
+          } else {
+            switchVideoTab('file');
+          }
         } else {
-          modalFormTitle.textContent = 'Add New Artwork';
+          modalFormTitle.textContent = 'Add New Work';
           artIdInput.value = '';
           artYearInput.value = new Date().getFullYear();
           switchImageTab('file');
+          switchVideoTab('file');
         }
 
+        updateCategoryVideoHint();
         artworkModal.classList.remove('hidden');
         artworkModal.classList.add('flex');
       }
 
       function closeAddModal() {
+        // Pause any video playing inside the modal preview
+        videoPreviewContainer.innerHTML = '';
         artworkModal.classList.add('hidden');
         artworkModal.classList.remove('flex');
       }
@@ -893,9 +1220,21 @@
 
       artworkForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const finalImageUrl = uploadedImageDataUrl || artUrlInput.value.trim();
-        if (!finalImageUrl) {
-          showToast('Please upload an image or provide a valid image URL.', 'error');
+        const finalVideoUrl = uploadedVideoObjectUrl || artVideoUrlInput.value.trim();
+        let finalImageUrl = uploadedImageDataUrl || artUrlInput.value.trim();
+
+        // Auto-fill YouTube thumbnail or clean video placeholder if user attached a video without a cover image
+        if (!finalImageUrl && finalVideoUrl) {
+          const parsedVid = parseVideoSource(finalVideoUrl);
+          if (parsedVid && parsedVid.type === 'youtube' && parsedVid.thumbnailUrl) {
+            finalImageUrl = parsedVid.thumbnailUrl;
+          } else {
+            finalImageUrl = 'https://placehold.co/800x500/2b121b/f9d6e2?text=Video+Feature';
+          }
+        }
+
+        if (!finalImageUrl && !finalVideoUrl) {
+          showToast('Please attach a video or upload/link a cover image.', 'error');
           return;
         }
 
@@ -916,9 +1255,11 @@
               medium: artMediumInput.value.trim() || 'Mixed Media',
               description: artDescInput.value.trim() || 'No description provided.',
               tags: tagsArray,
-              imageUrl: finalImageUrl
+              imageUrl: finalImageUrl,
+              videoUrl: finalVideoUrl
             };
-            showToast('Artwork updated successfully!');
+            persistState();
+            showToast('Work updated successfully!');
             if (currentLightboxId === existingId) {
               openLightbox(existingId);
             }
@@ -933,11 +1274,13 @@
             description: artDescInput.value.trim() || 'No description provided.',
             tags: tagsArray,
             imageUrl: finalImageUrl,
+            videoUrl: finalVideoUrl,
             favorite: false,
             createdAt: Date.now()
           };
           artworks.unshift(newArtwork);
-          showToast('New artwork added to your archive!');
+          persistState();
+          showToast(finalVideoUrl ? 'Video work added to your archive!' : 'New work added to your archive!');
         }
 
         closeAddModal();
@@ -945,7 +1288,7 @@
       });
 
       // -------------------------------------------------------------------
-      // 6. LIGHTBOX VIEWER LOGIC
+      // 7. LIGHTBOX VIEWER & INTERACTIVE VIDEO PLAYER LOGIC
       // -------------------------------------------------------------------
       function updateLightboxFavButton(isFav) {
         if (isFav) {
@@ -955,12 +1298,37 @@
         }
       }
 
+      function renderLightboxMedia(art, mode = 'video') {
+        const hasVideo = Boolean(art.videoUrl && art.videoUrl.trim());
+        if (hasVideo && mode === 'video') {
+          const parsed = parseVideoSource(art.videoUrl);
+          lbMediaStage.innerHTML = buildVideoPlayerHTML(parsed, false);
+          lbShowVideoBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold btn-rose-gradient text-white dark:text-canvas-dark transition';
+          lbShowCoverBtn.className = 'px-3 py-1 rounded-lg text-xs font-medium text-ink-mutedLight dark:text-ink-mutedDark hover:text-berry transition';
+        } else {
+          lbMediaStage.innerHTML = `
+            <img src="${art.imageUrl}" alt="${art.title}" class="max-h-[48vh] lg:max-h-[82vh] max-w-full object-contain rounded-xl rose-shadow" />
+          `;
+          lbShowCoverBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold btn-rose-gradient text-white dark:text-canvas-dark transition';
+          lbShowVideoBtn.className = 'px-3 py-1 rounded-lg text-xs font-medium text-ink-mutedLight dark:text-ink-mutedDark hover:text-berry transition';
+        }
+      }
+
       function openLightbox(id) {
         const art = artworks.find(a => a.id === id);
         if (!art) return;
 
         currentLightboxId = id;
-        lbImage.src = art.imageUrl;
+        const hasVideo = Boolean(art.videoUrl && art.videoUrl.trim());
+
+        if (hasVideo && art.imageUrl) {
+          lbMediaToggle.classList.remove('hidden');
+        } else {
+          lbMediaToggle.classList.add('hidden');
+        }
+
+        renderLightboxMedia(art, hasVideo ? 'video' : 'cover');
+
         lbCategory.textContent = art.category;
         lbTitle.textContent = art.title;
         lbYear.textContent = art.year;
@@ -984,7 +1352,19 @@
         lightboxModal.classList.add('flex');
       }
 
+      lbShowVideoBtn.addEventListener('click', () => {
+        const art = artworks.find(a => a.id === currentLightboxId);
+        if (art) renderLightboxMedia(art, 'video');
+      });
+
+      lbShowCoverBtn.addEventListener('click', () => {
+        const art = artworks.find(a => a.id === currentLightboxId);
+        if (art) renderLightboxMedia(art, 'cover');
+      });
+
       function closeLightbox() {
+        // Clear stage so any playing video/audio stops immediately
+        lbMediaStage.innerHTML = '';
         lightboxModal.classList.add('hidden');
         lightboxModal.classList.remove('flex');
         currentLightboxId = null;
@@ -1012,14 +1392,15 @@
           }, 3000);
         } else {
           artworks = artworks.filter(a => a.id !== currentLightboxId);
+          persistState();
           closeLightbox();
           renderGallery();
-          showToast('Artwork removed from archive.');
+          showToast('Work removed from archive.');
         }
       });
 
       // -------------------------------------------------------------------
-      // 7. STUDIO PROFILE CUSTOMIZATION & EXPORT
+      // 8. STUDIO PROFILE CUSTOMIZATION & EXPORT
       // -------------------------------------------------------------------
       function openProfileModal() {
         document.getElementById('input-studio-name').value = studioProfile.name;
@@ -1040,11 +1421,8 @@
         studioProfile.headline = document.getElementById('input-hero-headline').value.trim();
         studioProfile.bio = document.getElementById('input-hero-bio').value.trim();
 
-        document.getElementById('header-artist-name').textContent = studioProfile.name;
-        document.getElementById('footer-artist-name').textContent = studioProfile.name;
-        document.getElementById('hero-title').textContent = studioProfile.headline;
-        document.getElementById('hero-bio').textContent = studioProfile.bio;
-        document.title = `${studioProfile.name} | Creative Artwork Portfolio`;
+        applyProfileToUI();
+        persistState();
 
         closeProfileModal();
         showToast('Studio info updated!');
@@ -1124,8 +1502,9 @@
       [artworkModal, lightboxModal, profileModal].forEach(modal => {
         modal.addEventListener('click', (e) => {
           if (e.target === modal) {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            if (modal === lightboxModal) closeLightbox();
+            else if (modal === artworkModal) closeAddModal();
+            else closeProfileModal();
           }
         });
       });
